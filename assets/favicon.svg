@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="g" cx="30%" cy="20%" r="90%">
+      <stop offset="0" stop-color="#1b2540"/>
+      <stop offset="1" stop-color="#060910"/>
+    </radialGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6ff9a"/>
+      <stop offset=".55" stop-color="#c8ff3d"/>
+      <stop offset="1" stop-color="#7cffd4"/>
+    </linearGradient>
+    <filter id="b" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#g)"/>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="none" stroke="#ffffff" stroke-opacity=".18"/>
+  <g filter="url(#b)" fill="none" stroke="url(#a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 19c-4-4-12-5-17-2-5 3-5 8 0 10.5l10 5c5 2.5 5 8 0 10.5-5 3-13 2-17-2"/>
+  </g>
+  <path d="M50 10l1.6 4.4L56 16l-4.4 1.6L50 22l-1.6-4.4L44 16l4.4-1.6z" fill="#c8ff3d"/>
+</svg>

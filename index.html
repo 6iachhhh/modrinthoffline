@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modrinth Offline Account — by SWE7AR</title>
+  <meta name="description" content="Modrinth Offline Account is a glassy Windows companion that adds offline Minecraft profiles to Modrinth App — with timestamped backups and an automatic restart flow. Built by swe7ar.">
+  <meta name="theme-color" content="#060910">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Modrinth Offline Account — by SWE7AR">
+  <meta property="og:description" content="Offline profiles for Modrinth App, wrapped in a glass interface with automatic backups.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- icon sprite -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.3 18.3 0 0 0-5.48 0c-.18-.4-.41-.87-.62-1.25a.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03 14.1 14.1 0 0 0 1.23-2 .08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.88-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1 0 .13 12.3 12.3 0 0 1-1.88.89.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .09.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.55 15.57V8.43L15.82 12z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-account" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 19.6 7v10L12 21.4 4.4 17V7L12 2.6z"/><circle cx="12" cy="10" r="2.6"/><path d="M7.8 16.8c.8-2 2.4-3 4.2-3s3.4 1 4.2 3"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2l2.3 7.5 7.5 2.3-7.5 2.3L12 21.8l-2.3-7.5L2.2 12l7.5-2.3L12 2.2z"/></symbol>
+    <symbol id="i-motion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5c4-8 8-8 12 0s6 6 6 6"/><path d="M3 7.5c4 8 8 8 12 0"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M3.5 15.5 9 10l5 4 2.5-2 4 3.5"/><circle cx="8.4" cy="8.2" r="1.3"/><path d="M6 4l4 16" opacity=".45"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6L12 3z"/><path d="M9 12.2l2.2 2.2L15.3 10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.3 4.3L19 7"/></symbol>
+  </svg>
+
+  <!-- ambient scene -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene-fallback"></div>
+    <canvas id="aurora"></canvas>
+    <div class="scene-grain"></div>
+  </div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
+
+  <!-- header -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav glass" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="SWE7AR — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M22 8.5c-2-2-6-2.5-8.6-.9-2.5 1.5-2.5 4 0 5.2l5 2.4c2.5 1.2 2.5 3.8 0 5.2C15.8 22 11.8 21.5 9.8 19.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M25 4.8l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-word">SWE7AR</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#craft">Craft</a>
+        <a class="nav-link" href="#connect">Connect</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-download" href="https://github.com/hehehjxnddebhsvs-cpu/ModrinthOfflineAccount/releases/download/ModrinthOfflineAccount.v0.1/App_0.1_x64-setup.exe" download="App_0.1_x64-setup.exe" aria-label="Download Modrinth Offline Account installer for Windows">
+          <svg aria-hidden="true"><use href="#i-download"/></svg><span>Download</span>
+        </a>
+        <a class="social-chip" href="https://discord.com/users/1552918665085587497" target="_blank" rel="noopener noreferrer" aria-label="Discord profile — opens in a new tab">
+          <svg aria-hidden="true"><use href="#i-discord"/></svg><span>Discord</span>
+        </a>
+        <a class="social-chip" href="https://www.youtube.com/@swe7ar" target="_blank" rel="noopener noreferrer" aria-label="YouTube channel @swe7ar — opens in a new tab">
+          <svg aria-hidden="true"><use href="#i-youtube"/></svg><span>YouTube</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="menu-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="menu-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu glass" id="mobileMenu">
+      <a class="mobile-download" href="https://github.com/hehehjxnddebhsvs-cpu/ModrinthOfflineAccount/releases/download/ModrinthOfflineAccount.v0.1/App_0.1_x64-setup.exe" download="App_0.1_x64-setup.exe">
+        <svg aria-hidden="true"><use href="#i-download"/></svg> Download for Windows <span>EXE</span>
+      </a>
+      <a href="#features">Features <span>01</span></a>
+      <a href="#craft">Craft <span>02</span></a>
+      <a href="#connect">Connect <span>03</span></a>
+      <div class="mobile-socials">
+        <a href="https://discord.com/users/1552918665085587497" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-discord"/></svg> Discord</a>
+        <a href="https://www.youtube.com/@swe7ar" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-youtube"/></svg> YouTube</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow glass-pill reveal is-visible">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Desktop app <span class="eyebrow-sep">/</span> glass edition
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-line r1">Offline profiles.</span>
+          <span class="hero-line hero-soft r2">A little too much</span>
+          <span class="hero-line hero-goth r3">magic<span class="hero-dot">.</span></span>
+        </h1>
+        <p class="hero-lead r4">
+          I'm <strong>swe7ar</strong> — and this is <strong>Modrinth Offline Account</strong>, a glassy Windows companion that adds offline Minecraft profiles to Modrinth App, with timestamped backups and an automatic restart flow.
+        </p>
+        <div class="hero-cta r5">
+          <a class="btn btn-primary" href="https://github.com/hehehjxnddebhsvs-cpu/ModrinthOfflineAccount/releases/download/ModrinthOfflineAccount.v0.1/App_0.1_x64-setup.exe" download="App_0.1_x64-setup.exe" data-magnetic>
+            <svg class="btn-ico-down" aria-hidden="true"><use href="#i-download"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn btn-glass" href="#features" data-magnetic>
+            See what it does
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+        <div class="download-meta r5">
+          <b>v0.1</b><i aria-hidden="true"></i><span>x64 installer</span><i aria-hidden="true"></i><span>Windows 10 / 11</span><i aria-hidden="true"></i><span>0.88 MB</span><i aria-hidden="true"></i><span>Free</span>
+        </div>
+        <div class="hero-profiles r6">
+          <span class="hero-profiles-label">Find me on</span>
+          <a href="https://discord.com/users/1552918665085587497" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true"><use href="#i-discord"/></svg> Discord profile
+          </a>
+          <a href="https://www.youtube.com/@swe7ar" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true"><use href="#i-youtube"/></svg> @swe7ar
+          </a>
+        </div>
+        <div class="hero-stats r7">
+          <div class="stat">
+            <b><span class="count" data-to="1" data-pad="2">00</span></b>
+            <small>focused desktop app</small>
+          </div>
+          <div class="stat">
+            <b><span class="count" data-to="100">0</span><em>%</em></b>
+            <small>local &amp; offline</small>
+          </div>
+          <div class="stat">
+            <b><span class="count" data-to="0" data-pad="2">00</span></b>
+            <small>logins required</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stage" id="heroStage" aria-hidden="true">
+        <div class="stage-halo"></div>
+        <div class="stage-orbit orbit-a"></div>
+        <div class="stage-orbit orbit-b"></div>
+        <div class="stage-deck">
+          <div class="deck-window glass hero-window">
+            <div class="deck-top">
+              <span class="mock-dots"><i></i><i></i><i></i></span>
+              <span class="deck-title">modrinth app <em>/ offline account</em></span>
+              <span class="mock-badge">glass</span>
+            </div>
+            <div class="mock-body mra-body hero-mra">
+              <div class="mra-tabs">
+                <span class="is-on">Add account</span>
+                <span>Accounts</span>
+                <span>About</span>
+              </div>
+              <div class="mra-card">
+                <span class="mock-label">offline profile</span>
+                <b class="mra-h">Create an offline profile</b>
+                <span class="mra-label">Username</span>
+                <div class="mra-input">swe7ar <svg><use href="#i-check"/></svg></div>
+                <span class="mra-label">UUID</span>
+                <div class="mra-input is-muted">auto · offline derived</div>
+                <div class="mra-row">
+                  <span>Make this account active</span>
+                  <span class="mini-switch"><i></i></span>
+                </div>
+                <div class="mra-btn">Add / Update Account</div>
+              </div>
+              <div class="mra-toast"><span>✓</span> backup saved <em>·</em> account added</div>
+            </div>
+            <div class="deck-foot">
+              <span><i class="deck-dot"></i> app.db backed up</span>
+              <span class="deck-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+
+          <div class="float-card fc-1 glass">
+            <span class="fc-ico ico-green"><svg><use href="#i-account"/></svg></span>
+            <div><b>Modrinth Offline Account</b><small>WPF + WebView2 desktop app</small></div>
+          </div>
+          <div class="float-card fc-2 glass">
+            <span class="fc-ico ico-green"><svg><use href="#i-spark"/></svg></span>
+            <div><b>Safe by construction</b><small>timestamped app.db backups</small></div>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#features" aria-label="Scroll to features">
+        <span>scroll to explore</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee glass-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-group">
+          <span>Modrinth Offline Account</span><i>✦</i><span>Offline profiles</span><i>✦</i><span>Glass edition</span><i>✦</i><span>Timestamped backups</span><i>✦</i><span>Auto restart</span><i>✦</i><span>WPF + WebView2</span><i>✦</i><span>Local-first</span><i>✦</i>
+        </span>
+        <span class="marquee-group">
+          <span>Modrinth Offline Account</span><i>✦</i><span>Offline profiles</span><i>✦</i><span>Glass edition</span><i>✦</i><span>Timestamped backups</span><i>✦</i><span>Auto restart</span><i>✦</i><span>WPF + WebView2</span><i>✦</i><span>Local-first</span><i>✦</i>
+        </span>
+      </div>
+    </div>
+
+    <!-- FEATURES / SINGLE APP -->
+    <section class="section apps" id="features">
+      <header class="section-head reveal">
+        <div>
+          <span class="kicker">// The app</span>
+          <h2 class="section-title">One app.<br><span class="goth">Zero friction.</span></h2>
+        </div>
+        <p class="section-lead">Modrinth Offline Account is a focused Windows companion for Modrinth App. Add an offline profile, let it back up your database first, and get straight back to playing.</p>
+      </header>
+
+      <div class="reveal">
+        <article class="panel is-active" id="overview" data-app="account">
+          <span class="panel-bg-word" aria-hidden="true">Offline</span>
+          <div class="panel-info">
+            <div class="panel-badges">
+              <span class="badge badge-live"><i></i> Desktop app</span>
+              <span class="badge">Windows</span>
+              <span class="badge">WebView2</span>
+            </div>
+            <h3 class="panel-title">Modrinth Offline Account</h3>
+            <p class="panel-tag">Offline accounts, zero friction.</p>
+            <p class="panel-desc">A glassy Windows companion that adds offline Minecraft profiles to Modrinth App. It works with the local app database, backs up before every change and can restart Modrinth for you automatically.</p>
+            <ul class="feature-list">
+              <li>
+                <span class="f-ico" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+                <div><b>Add or update profiles</b><small>Username, offline or random UUID, active-account toggle.</small></div>
+              </li>
+              <li>
+                <span class="f-ico" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+                <div><b>Safe by construction</b><small>A timestamped backup of app.db, WAL and SHM before every write.</small></div>
+              </li>
+              <li>
+                <span class="f-ico" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+                <div><b>Native WebView glass</b><small>A tiny WPF + WebView2 host wrapped around a full glass interface.</small></div>
+              </li>
+              <li>
+                <span class="f-ico" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+                <div><b>Auto-restart flow</b><small>Closes Modrinth gracefully, writes the account, reopens it.</small></div>
+              </li>
+            </ul>
+            <div class="tech-row" aria-label="Tech stack">
+              <span>C#</span><span>WPF</span><span>WebView2</span><span>Node.js</span><span>SQLite</span>
+            </div>
+            <div class="panel-actions">
+              <a class="btn btn-primary" href="https://github.com/hehehjxnddebhsvs-cpu/ModrinthOfflineAccount/releases/download/ModrinthOfflineAccount.v0.1/App_0.1_x64-setup.exe" download="App_0.1_x64-setup.exe" data-magnetic>
+                <svg class="btn-ico-down" aria-hidden="true"><use href="#i-download"/></svg>
+                Download for Windows
+              </a>
+              <a class="btn btn-glass" href="./Modrinth%20Offline%20Account/README.txt" target="_blank" rel="noopener">
+                Read the project notes
+                <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+            <div class="download-meta download-meta-panel">
+              <b>v0.1</b><i aria-hidden="true"></i><span>x64 installer</span><i aria-hidden="true"></i><span>0.88 MB</span><i aria-hidden="true"></i><span>No login required</span>
+            </div>
+          </div>
+          <div class="panel-visual">
+            <div class="mock-aura" aria-hidden="true"></div>
+            <div class="mock mock-mra" role="group" aria-label="Interactive Modrinth Offline Account preview">
+              <div class="mock-top">
+                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mock-name">modrinth app <em>/ offline account</em></span>
+                <span class="mock-badge">glass</span>
+              </div>
+              <div class="mock-body mra-body">
+                <div class="mra-tabs" aria-hidden="true">
+                  <span class="is-on">Add account</span>
+                  <span>Accounts</span>
+                  <span>About</span>
+                </div>
+                <div class="mra-card">
+                  <span class="mock-label">offline profile</span>
+                  <b class="mra-h">Create an offline profile</b>
+                  <span class="mra-label">Username</span>
+                  <div class="mra-input">swe7ar <svg aria-hidden="true"><use href="#i-check"/></svg></div>
+                  <span class="mra-label">UUID</span>
+                  <div class="mra-input is-muted">auto · offline derived</div>
+                  <div class="mra-row">
+                    <span>Make this account active</span>
+                    <button class="switch is-on" type="button" aria-pressed="true" aria-label="Toggle active account in preview"><i></i></button>
+                  </div>
+                  <button class="mra-btn" type="button" data-toast="Preview only — this form lives inside the Modrinth Offline Account desktop app.">Add / Update Account</button>
+                </div>
+                <div class="mra-toast" aria-hidden="true"><span>✓</span> backup saved <em>·</em> account added</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CRAFT -->
+    <section class="section craft" id="craft">
+      <header class="section-head reveal">
+        <div>
+          <span class="kicker">// Under the hood</span>
+          <h2 class="section-title">Glass. Motion.<br><span class="goth">No bloat.</span></h2>
+        </div>
+        <p class="section-lead">The same obsessions show up everywhere in Modrinth Offline Account: motion that explains what happened, glass that stays legible, and a local-first workflow that never asks for a login.</p>
+      </header>
+
+      <div class="craft-grid">
+        <article class="craft-card glass reveal">
+          <span class="craft-ico" aria-hidden="true"><svg><use href="#i-motion"/></svg></span>
+          <h3>Motion with meaning</h3>
+          <p>Panels settle in, toggles spring and the window tilts with your cursor — feedback that makes every action feel handled.</p>
+          <span class="craft-mark" aria-hidden="true">M</span>
+        </article>
+        <article class="craft-card glass reveal">
+          <span class="craft-ico" aria-hidden="true"><svg><use href="#i-glass"/></svg></span>
+          <h3>Glass, not glare</h3>
+          <p>Layered translucent surfaces, hairline borders and specular highlights keep the account form readable in the dark.</p>
+          <span class="craft-mark" aria-hidden="true">G</span>
+        </article>
+        <article class="craft-card glass reveal">
+          <span class="craft-ico" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
+          <h3>Safe by default</h3>
+          <p>Before a single row is written, app.db, WAL and SHM are copied into a timestamped backup. Reversible by design.</p>
+          <span class="craft-mark" aria-hidden="true">S</span>
+        </article>
+      </div>
+
+      <div class="stack-panel glass reveal">
+        <div class="stack-copy">
+          <span class="kicker">// Current stack</span>
+          <h3>Tools behind the glass</h3>
+          <p>A small, sharp toolkit — from the WPF host to the local Node API and SQLite-backed account edits.</p>
+        </div>
+        <div class="chips" aria-label="Tools and languages">
+          <span class="chip">C#</span><span class="chip">WPF</span><span class="chip">WebView2</span><span class="chip">Node.js</span><span class="chip">SQLite</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">PowerShell</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECT -->
+    <section class="section connect" id="connect">
+      <div class="connect-shell glass reveal">
+        <div class="connect-orb orb-one" aria-hidden="true"></div>
+        <div class="connect-orb orb-two" aria-hidden="true"></div>
+        <div class="connect-copy">
+          <span class="kicker">// Say hello</span>
+          <h2>Built something weird?<br><span class="goth">Tell me.</span></h2>
+          <p>Got a question about Modrinth Offline Account, or an idea for the next build? I post demos and behind-the-scenes chaos on YouTube — and I'm always up for a chat on Discord.</p>
+          <div class="connect-note">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Usually online · replies faster on Discord
+          </div>
+        </div>
+        <div class="social-cards">
+          <a class="social-card social-discord glass" href="https://discord.com/users/1552918665085587497" target="_blank" rel="noopener noreferrer">
+            <span class="social-ico" aria-hidden="true"><svg><use href="#i-discord"/></svg></span>
+            <span class="social-txt"><small>Discord</small><b>Message me</b></span>
+            <span class="social-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="social-card social-youtube glass" href="https://www.youtube.com/@swe7ar" target="_blank" rel="noopener noreferrer">
+            <span class="social-ico" aria-hidden="true"><svg><use href="#i-youtube"/></svg></span>
+            <span class="social-txt"><small>YouTube</small><b>@swe7ar</b></span>
+            <span class="social-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <div class="social-foot">
+            <span>Both links open in a new tab.</span>
+            <button class="copy-link" id="copyDiscord" type="button" data-copy-text="https://discord.com/users/1552918665085587497" data-copy-label="Discord profile link copied">
+              <svg aria-hidden="true"><use href="#i-copy"/></svg>
+              Copy Discord link
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="SWE7AR — back to top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M22 8.5c-2-2-6-2.5-8.6-.9-2.5 1.5-2.5 4 0 5.2l5 2.4c2.5 1.2 2.5 3.8 0 5.2C15.8 22 11.8 21.5 9.8 19.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M25 4.8l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1z" fill="currentColor"/></svg>
+          </span>
+          <span class="brand-word">SWE7AR</span>
+        </a>
+        <p>Glass, motion &amp; too much CSS.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#top">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#craft">Craft</a>
+        <a href="https://github.com/hehehjxnddebhsvs-cpu/ModrinthOfflineAccount/releases/download/ModrinthOfflineAccount.v0.1/App_0.1_x64-setup.exe" download="App_0.1_x64-setup.exe">Download</a>
+        <a href="https://discord.com/users/1552918665085587497" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="https://www.youtube.com/@swe7ar" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SWE7AR. All pixels reserved.</span>
+      <span>Set in Solenra &amp; Zorvexa.</span>
+    </div>
+  </footer>
+
+  <button class="to-top glass" id="toTop" type="button" aria-label="Back to top">
+    <svg aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; translate: 0 0 !important; }
+      .hero-line, .hero-lead, .hero-cta, .download-meta, .hero-profiles, .hero-stats, .eyebrow { opacity: 1 !important; transform: none !important; animation: none !important; }
+    </style>
+  </noscript>
+  <script src="./script.js" defer></script>
+</body>
+</html>
